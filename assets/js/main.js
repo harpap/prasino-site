@@ -93,7 +93,58 @@
 
 			}
 
+	// Slideshows.
+		$('[data-slideshow]').each(function() {
+			var slideshow = this,
+				slides = slideshow.querySelectorAll('[data-slide]'),
+				controls = slideshow.querySelector('.slideshow-controls'),
+				dots = slideshow.querySelector('[data-slide-dots]'),
+				status = slideshow.querySelector('[data-slide-status]'),
+				current = 0;
+
+			function showSlide(index) {
+				current = (index + slides.length) % slides.length;
+				slides.forEach(function(slide, slideIndex) {
+					slide.hidden = slideIndex !== current;
+					dots.children[slideIndex].setAttribute('aria-current', slideIndex === current ? 'true' : 'false');
+				});
+				status.textContent = (current + 1) + ' / ' + slides.length;
+			}
+
+			if (slides.length > 1) {
+				slides.forEach(function(slide, index) {
+					var dot = document.createElement('button');
+					dot.type = 'button';
+					dot.setAttribute('aria-label', 'Φωτογραφία ' + (index + 1));
+					dot.addEventListener('click', function() { showSlide(index); });
+					dots.appendChild(dot);
+				});
+				slideshow.querySelector('[data-previous]').addEventListener('click', function() {
+					showSlide(current - 1);
+				});
+				slideshow.querySelector('[data-next]').addEventListener('click', function() {
+					showSlide(current + 1);
+				});
+				showSlide(0);
+				controls.hidden = false;
+				dots.hidden = false;
+			}
+		});
+
 	// Photo galleries.
+		function photoCaption($link) {
+			return $link.next('h3').text() || $link.find('img').attr('alt') || '';
+		}
+
+		$('[data-show-captions] .work-item a.image').each(function() {
+			var $link = $(this),
+				caption = photoCaption($link);
+
+			if (caption && !$link.next('h3').length) {
+				$('<h3>').text(caption).insertAfter($link);
+			}
+		});
+
 			$window.on('load', function() {
 
 				var selector = '.work-item a.image',
@@ -102,9 +153,7 @@
 					hrefs = $links.map(function() { return this.getAttribute('href'); }).get();
 
 				$galleries.poptrox({
-					caption: function($a) {
-						return $a.next('h3').text() || $a.find('img').attr('alt');
-					},
+					caption: photoCaption,
 					overlayColor: '#2c2c2c',
 					overlayOpacity: 0.85,
 					popupCloserText: '',
