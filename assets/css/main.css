@@ -84,6 +84,10 @@ input, select, textarea {
 
 	body {
 		background: #fff;
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+		min-height: 100dvh;
 	}
 
 		body.is-preload *, body.is-preload *:before, body.is-preload *:after {
@@ -2775,6 +2779,20 @@ input, select, textarea {
 			color: inherit;
 		}
 
+	.funding-footer {
+		background-color: #fff;
+		margin-left: 35%;
+		margin-top: auto;
+	}
+
+		.funding-footer img {
+			display: block;
+			height: auto;
+			margin: 0 auto;
+			max-width: 842px;
+			width: 100%;
+		}
+
 /* Main */
 
 	#main {
@@ -3109,6 +3127,10 @@ input, select, textarea {
 					margin-bottom: 0;
 				}
 
+			.funding-footer {
+				margin-left: 30%;
+			}
+
 		/* Main */
 
 			#main {
@@ -3183,6 +3205,10 @@ input, select, textarea {
 				#footer .site-credit {
 					margin: 0 0 1em 0;
 				}
+
+			.funding-footer {
+				margin-left: 0;
+			}
 
 		/* Main */
 

@@ -62,9 +62,18 @@
 		return footer;
 	}
 
+	function createFundingFooter() {
+		var footer = document.createElement('footer');
+		footer.className = 'funding-footer';
+		footer.setAttribute('aria-label', 'Συγχρηματοδότηση');
+		footer.innerHTML = `<img src="${siteUrl('images/eu-funding-footer.png')}" width="1684" height="212"
+			alt="Με τη συγχρηματοδότηση της Ευρωπαϊκής Ένωσης. ΕΣΠΑ 2021–2027, Βιώσιμη Ανάπτυξη για Όλους. Πρόγραμμα Ανταγωνιστικότητα 2021–2027." />`;
+		return footer;
+	}
+
 	main.before(createHeader());
 	if (document.body.hasAttribute('data-navigation')) {
 		main.prepend(createNavigation(document.body.getAttribute('data-navigation')));
 	}
-	main.after(createFooter());
+	main.after(createFooter(), createFundingFooter());
 })();
