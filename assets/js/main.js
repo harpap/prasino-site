@@ -93,24 +93,32 @@
 
 			}
 
-	// Main Sections: Two.
-
-		// Lightbox gallery.
+	// Photo galleries.
 			$window.on('load', function() {
 
-				$('#two').poptrox({
-					caption: function($a) { return $a.next('h3').text(); },
+				var selector = '.work-item a.image',
+					$galleries = $('.photo-gallery'),
+					$links = $galleries.find(selector),
+					hrefs = $links.map(function() { return this.getAttribute('href'); }).get();
+
+				$galleries.poptrox({
+					caption: function($a) {
+						return $a.next('h3').text() || $a.find('img').attr('alt');
+					},
 					overlayColor: '#2c2c2c',
 					overlayOpacity: 0.85,
 					popupCloserText: '',
 					popupLoaderText: '',
-					selector: '.work-item a.image',
+					selector: selector,
 					usePopupCaption: true,
 					usePopupDefaultStyling: false,
 					usePopupEasyClose: false,
 					usePopupNav: true,
 					windowMargin: (breakpoints.active('<=small') ? 0 : 50)
 				});
+
+				// Poptrox removes href and the focus outline while binding click handlers.
+				$links.attr('href', function(index) { return hrefs[index]; }).css('outline', '');
 
 			});
 

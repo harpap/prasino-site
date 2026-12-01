@@ -1051,6 +1051,11 @@ $size-header-pad: 4em;
 
 		.image {
 			margin: 0 0 (_size(element-margin) * 0.75) 0;
+
+			&.fit img {
+				aspect-ratio: 4 / 3;
+				object-fit: cover;
+			}
 		}
 
 		h3 {
@@ -1062,6 +1067,16 @@ $size-header-pad: 4em;
 			font-size: 0.8em;
 			line-height: 1.5em;
 			margin: 0;
+		}
+	}
+
+	.section-link {
+		border: 0;
+		display: block;
+
+		&:hover h3,
+		&:focus-visible h3 {
+			color: inherit;
 		}
 	}
 
@@ -1129,29 +1144,14 @@ $size-header-pad: 4em;
 			}
 		}
 
-		.copyright {
-			color: _palette(accent2, fg-light);
-			font-size: 0.8em;
-			list-style: none;
+		.site-credit {
+			color: rgba(255, 255, 255, 0.712);
+			font-size: 0.7rem;
+			line-height: 1.5;
 			margin: (_size(element-margin) * 0.5) 0 0 0;
-			padding: 0;
 
-			li {
-				border-left: solid 1px _palette(accent2, border);
-				display: inline-block;
-				line-height: 1em;
-				margin-left: 0.75em;
-				padding-left: 0.75em;
-
-				&:first-child {
-					border-left: 0;
-					margin-left: 0;
-					padding-left: 0;
-				}
-
-				a {
-					color: inherit;
-				}
+			a {
+				color: inherit;
 			}
 		}
 	}
@@ -1169,7 +1169,7 @@ $size-header-pad: 4em;
 			margin: $size-header-pad 0 0 0;
 			padding: $size-header-pad 0 0 0;
 
-			&:first-child {
+			&:first-of-type {
 				border-top: 0;
 				margin-top: 0;
 				padding-top: 0;
@@ -1389,20 +1389,6 @@ $size-header-pad: 4em;
 				}
 			}
 
-		/* Footer */
-
-			#footer {
-				.copyright {
-					li {
-						border-left-width: 0;
-						display: block;
-						line-height: 2.25em;
-						margin-left: 0;
-						padding-left: 0;
-					}
-				}
-			}
-
 		/* Main */
 
 			#main {
@@ -1483,16 +1469,8 @@ $size-header-pad: 4em;
 					margin: 0 0 (_size(element-margin) * 0.5) 0;
 				}
 
-				.copyright {
+				.site-credit {
 					margin: 0 0 (_size(element-margin) * 0.5) 0;
-
-					li {
-						border-left-width: 1px;
-						display: inline-block;
-						line-height: 1em;
-						margin-left: 0.75em;
-						padding-left: 0.75em;
-					}
 				}
 			}
 
@@ -1612,20 +1590,6 @@ $size-header-pad: 4em;
 				h1 {
 					br {
 						display: none;
-					}
-				}
-			}
-
-		/* Footer */
-
-			#footer {
-				.copyright {
-					li {
-						border-left-width: 0;
-						display: block;
-						line-height: 2.25em;
-						margin-left: 0;
-						padding-left: 0;
 					}
 				}
 			}

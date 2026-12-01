@@ -2561,6 +2561,11 @@ input, select, textarea {
 			margin: 0 0 1.5em 0;
 		}
 
+		.work-item .image.fit img {
+			aspect-ratio: 4 / 3;
+			object-fit: cover;
+		}
+
 		.work-item h3 {
 			font-size: 1em;
 			margin: 0 0 0.5em 0;
@@ -2570,6 +2575,16 @@ input, select, textarea {
 			font-size: 0.8em;
 			line-height: 1.5em;
 			margin: 0;
+		}
+
+	.section-link {
+		border: 0;
+		display: block;
+	}
+
+		.section-link:hover h3,
+		.section-link:focus-visible h3 {
+			color: inherit;
 		}
 
 /* Header */
@@ -2653,31 +2668,16 @@ input, select, textarea {
 			color: rgba(255, 255, 255, 0.87);
 		}
 
-	#footer .copyright {
+	#footer .site-credit {
 		color: rgba(255, 255, 255, 0.712);
-		font-size: 0.6em;
-		list-style: none;
+		font-size: 0.7rem;
+		line-height: 1.5;
 		margin: 1em 0 0 0;
-		padding: 0;
 	}
 
-		#footer .copyright li {
-			border-left: solid 1px rgba(255, 255, 255, 0.25);
-			display: inline-block;
-			line-height: 1em;
-			margin-left: 0.75em;
-			padding-left: 0.75em;
+		#footer .site-credit a {
+			color: inherit;
 		}
-
-			#footer .copyright li:first-child {
-				border-left: 0;
-				margin-left: 0;
-				padding-left: 0;
-			}
-
-			#footer .copyright li a {
-				color: inherit;
-			}
 
 /* Main */
 
@@ -2694,7 +2694,7 @@ input, select, textarea {
 			padding: 4em 0 0 0;
 		}
 
-			#main > section:first-child {
+			#main > section:first-of-type {
 				border-top: 0;
 				margin-top: 0;
 				padding-top: 0;
@@ -3013,16 +3013,6 @@ input, select, textarea {
 					margin-bottom: 0;
 				}
 
-		/* Footer */
-
-			#footer .copyright li {
-				border-left-width: 0;
-				display: block;
-				line-height: 2.25em;
-				margin-left: 0;
-				padding-left: 0;
-			}
-
 		/* Main */
 
 			#main {
@@ -3094,17 +3084,9 @@ input, select, textarea {
 					margin: 0 0 1em 0;
 				}
 
-				#footer .copyright {
+				#footer .site-credit {
 					margin: 0 0 1em 0;
 				}
-
-					#footer .copyright li {
-						border-left-width: 1px;
-						display: inline-block;
-						line-height: 1em;
-						margin-left: 0.75em;
-						padding-left: 0.75em;
-					}
 
 		/* Main */
 
@@ -3207,15 +3189,5 @@ input, select, textarea {
 				#header h1 br {
 					display: none;
 				}
-
-		/* Footer */
-
-			#footer .copyright li {
-				border-left-width: 0;
-				display: block;
-				line-height: 2.25em;
-				margin-left: 0;
-				padding-left: 0;
-			}
 
 	}
