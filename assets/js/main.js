@@ -79,11 +79,12 @@
 
 				breakpoints.on('>medium', function() {
 
-					$header.css('background-position', 'left 0px');
-
 					$window.on('scroll.strata_parallax', function() {
-						$header.css('background-position', 'left ' + (-1 * (parseInt($window.scrollTop()) / settings.parallaxFactor)) + 'px');
+						var offset = -Math.max(0, $window.scrollTop()) / settings.parallaxFactor;
+						// 100% aligns the photo's bottom edge with the header's bottom edge.
+						$header.css('background-position', 'left top, left max(' + offset + 'px, 100%)');
 					});
+					$window.triggerHandler('scroll');
 
 				});
 
