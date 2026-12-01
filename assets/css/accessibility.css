@@ -1,0 +1,101 @@
+.access-skip, .access-menu, #footer .access-statement {
+	background: #fff;
+	color: #173c30;
+	border: 1px solid #375747;
+	border-radius: .35rem;
+}
+.access-skip {
+	position: fixed;
+	top: .5rem;
+	left: .5rem;
+	padding: .4rem .8rem;
+	z-index: 999;
+}
+.access-skip:not(:focus) {
+	clip-path: inset(50%);
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	padding: 0;
+}
+.access-menu {
+	position: fixed;
+	right: .65rem;
+	bottom: .65rem;
+	z-index: 900;
+	max-width: calc(100vw - 1.3rem);
+	max-height: 85vh;
+	overflow: auto;
+	font: 1rem/1.5 system-ui, sans-serif;
+}
+.access-menu summary, .access-menu label, .access-menu a {
+	padding: .55rem .8rem;
+	cursor: pointer;
+}
+.access-menu label, .access-menu a { display: block; }
+.access-menu a, .access-skip:focus { color: #173c30 !important; text-decoration: underline; }
+.access-menu label { font: inherit; margin: 0; color: inherit; }
+.access-menu input[type="checkbox"] {
+	appearance: auto;
+	float: none;
+	margin: 0 .25em 0 0;
+	opacity: 1;
+	position: static;
+	width: 1.1em;
+	height: 1.1em;
+}
+#footer .access-statement {
+	display: inline-block;
+	font-size: .85rem;
+	margin-top: .5rem;
+	padding: .15rem .5rem;
+	text-decoration: underline;
+}
+#footer .access-statement:hover { color: #173c30 !important; }
+#header #footer .access-statement { display: none; }
+:is(a, button, summary, input, [tabindex]):focus-visible {
+	outline: 3px solid #173c30 !important;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 3px white;
+}
+.access-menu :focus-visible { outline-offset: -3px; }
+.access-photo-dialog {
+	border: 0;
+	padding: 0;
+	background: transparent;
+	color: inherit;
+}
+.access-photo-dialog::backdrop { background: transparent; }
+.access-photo-dialog .poptrox-popup [role="button"]:focus-visible {
+	opacity: 1;
+	outline-offset: -4px;
+}
+.access-photo-dialog [role="button"]:focus-visible::before { background: #193329; }
+.access-contrast body, .access-contrast #main :is(h1,h2,h3,p) { color: #222; }
+.access-contrast #main a, .access-contrast #main a:hover { color: #11533f !important; }
+.access-contrast #main a.primary { color: #fff !important; background: #11533f; }
+.access-contrast #header h1, .access-contrast #footer .inner {
+	background: #202821;
+	color: #fff;
+}
+.access-contrast #footer .inner :is(p,a):not(.access-statement) { color: #fff !important; }
+.access-contrast .poptrox-popup .caption { color: #222; }
+.access-contrast #main .button:not(.primary) { color: #153f30 !important; border-color: #375747; }
+.slideshow-dots button {
+	display: grid;
+	place-items: center;
+	min-height: 24px;
+	min-width: 24px;
+}
+body[data-navigation="accessibility"] #main section { color: #333; }
+body[data-navigation="accessibility"] #main section :is(h2,h3) { color: #383838; }
+body[data-navigation="accessibility"] #main section a { color: #145540 !important; }
+body[data-navigation="accessibility"] #main nav .button { color: #145540 !important; }
+html { scroll-padding-bottom: 4rem; }
+@media (max-width: 980px) {
+	.funding-footer { padding-bottom: 3.5rem; }
+}
+@media (max-width: 480px) {
+	#header, #main, #footer { overflow-wrap: anywhere; }
+	#main nav .button { min-width: 0; height: auto; white-space: normal; }
+}
