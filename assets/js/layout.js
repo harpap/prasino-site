@@ -15,7 +15,7 @@
 		header.id = 'header';
 		header.innerHTML = `
 			<div class="inner">
-				<a class="image avatar" aria-label="Αρχική"><img alt="" /></a>
+				<a class="image avatar site-logo" aria-label="Αρχική"><img alt="" width="1268" height="1241" /></a>
 				<h1><strong>ΠΑΠΑΔΟΠΟΥΛΟΣ ΧΑΡ. ΝΙΚΟΛΑΟΣ</strong><br />
 					ΔΑΣΟΛΟΓΟΣ ΕΔΕ<br />
 					ΔΑΣΟΤΕΧΝΙΚΑ ΕΡΓΑ &amp; ΠΡΑΣΙΝΟΥ<br />
@@ -23,7 +23,7 @@
 				</h1>
 			</div>`;
 		header.querySelector('a').href = siteUrl('index.html');
-		header.querySelector('img').src = siteUrl('images/logo1.JPG');
+		header.querySelector('img').src = siteUrl('images/logo1-photorealistic-contractor.png');
 		return header;
 	}
 

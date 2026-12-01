@@ -133,14 +133,14 @@
 
 	// Photo galleries.
 		function photoCaption($link) {
-			return $link.next('h3').text() || $link.find('img').attr('alt') || '';
+			return $link.next('h3, p').text() || $link.find('img').attr('alt') || '';
 		}
 
 		$('[data-show-captions] .work-item a.image').each(function() {
 			var $link = $(this),
 				caption = photoCaption($link);
 
-			if (caption && !$link.next('h3').length) {
+			if (caption && !$link.next('h3, p').length) {
 				$('<h3>').text(caption).insertAfter($link);
 			}
 		});

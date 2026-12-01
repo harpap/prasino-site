@@ -1218,9 +1218,14 @@ $size-header-pad: 4em;
 			margin: 0;
 		}
 
-		.image.avatar {
+		.site-logo {
 			margin: 0 0 (_size(element-margin) * 0.5) 0;
-			width: 6.25em;
+			max-width: 100%;
+			width: clamp(12rem, 21vw, 16rem);
+
+			img {
+				height: auto;
+			}
 		}
 	}
 

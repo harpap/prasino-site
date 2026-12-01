@@ -2744,10 +2744,15 @@ input, select, textarea {
 			margin: 0;
 		}
 
-		#header .image.avatar {
+		#header .site-logo {
 			margin: 0 0 1em 0;
-			width: 6.25em;
+			max-width: 100%;
+			width: clamp(12rem, 21vw, 16rem);
 		}
+
+			#header .site-logo img {
+				height: auto;
+			}
 
 /* Footer */
 
