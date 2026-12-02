@@ -1,4 +1,4 @@
-.access-skip, .access-menu, #footer .access-statement {
+.access-skip, .access-menu {
 	background: #fff;
 	color: #173c30;
 	border: 1px solid #375747;
@@ -52,15 +52,6 @@
 	width: 1.1em;
 	height: 1.1em;
 }
-#footer .access-statement {
-	display: inline-block;
-	font-size: .85rem;
-	margin-top: .5rem;
-	padding: .15rem .5rem;
-	text-decoration: underline;
-}
-#footer .access-statement:hover { color: #173c30 !important; }
-#header #footer .access-statement { display: none; }
 :is(a, button, summary, input, [tabindex]):focus-visible {
 	outline: 3px solid #173c30 !important;
 	outline-offset: 2px;
@@ -86,7 +77,7 @@
 	background: #202821;
 	color: #fff;
 }
-.access-contrast #footer .inner :is(p,a):not(.access-statement) { color: #fff !important; }
+.access-contrast #footer .inner :is(p,a) { color: #fff !important; }
 .access-contrast .poptrox-popup .caption { color: #222; }
 .access-contrast #main .button:not(.primary) { color: #153f30 !important; border-color: #375747; }
 .slideshow-dots button {

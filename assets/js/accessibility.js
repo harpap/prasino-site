@@ -11,11 +11,6 @@
 	skip.textContent = 'Μετάβαση στο κύριο περιεχόμενο';
 	document.body.prepend(skip);
 
-	const footerLink = document.createElement('a');
-	footerLink.href = statement;
-	footerLink.className = 'access-statement';
-	footerLink.textContent = 'Δήλωση προσβασιμότητας';
-	document.querySelector('#footer .inner').append(footerLink);
 	for (const link of document.querySelectorAll('#footer .icons a')) {
 		link.setAttribute('aria-label', link.textContent.trim());
 	}
